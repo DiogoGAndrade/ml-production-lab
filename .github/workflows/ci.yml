@@ -1,0 +1,45 @@
+# Uses only public data and standard GitHub-hosted runners.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.lock
+      - run: pip install -r requirements-dev.lock
+      - run: pip install --no-deps -e .
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: test
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image (downloads the public dataset and trains)
+        run: docker build -t ml-production-lab:ci .
+      - name: Start it and call the endpoints
+        run: |
+          docker run -d --name mlpl -p 127.0.0.1:8000:8000 ml-production-lab:ci
+          curl --fail --retry 20 --retry-delay 2 --retry-all-errors http://127.0.0.1:8000/v1/ready
+          curl --fail -X POST http://127.0.0.1:8000/v1/predictions \
+            -H 'content-type: application/json' \
+            -d '{"type":"L","air_temperature_k":300.1,"process_temperature_k":310.2,"rotational_speed_rpm":1500,"torque_nm":40.2,"tool_wear_min":50}'
+      - if: always()
+        run: docker logs mlpl || true

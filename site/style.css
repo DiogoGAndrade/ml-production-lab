@@ -1,0 +1,194 @@
+:root {
+  color-scheme: light;
+  --page: #f3f4f5;
+  --surface: #ffffff;
+  --ink: #191919;
+  --ink-2: #5c6166;
+  --line: #d7dadd;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --good: #006c10;
+  --bad: #b3282a;
+  --ramp-low: #eef5fd;
+  --ramp-high: #0e3d7e;
+  --heading: "Bahnschrift", "DIN Alternate", "Roboto Condensed", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0f1011;
+    --surface: #191919;
+    --ink: #efefef;
+    --ink-2: #a2a7ac;
+    --line: #33373b;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --good: #53c556;
+    --bad: #f07b7c;
+    --ramp-low: #232a33;
+    --ramp-high: #b6d5f8;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0f1011;
+  --surface: #191919;
+  --ink: #efefef;
+  --ink-2: #a2a7ac;
+  --line: #33373b;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --good: #53c556;
+  --bad: #f07b7c;
+  --ramp-low: #232a33;
+  --ramp-high: #b6d5f8;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.5 var(--body);
+}
+.masthead, main, footer { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.masthead { padding-top: 32px; }
+h1, h2, h3 { font-family: var(--heading); line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); margin: 0; font-weight: 600; }
+h2 { font-size: 1.65rem; margin: 0 0 8px; font-weight: 600; }
+h3 { font-size: 1.15rem; margin: 24px 0 8px; font-weight: 600; }
+p { max-width: 72ch; }
+.subtitle { margin: 4px 0 16px; font-size: 1.15rem; color: var(--ink-2); }
+.boundary { border-left: 4px solid var(--series-2); padding: 4px 0 4px 14px; max-width: 78ch; }
+.boundary-title { font-family: var(--heading); font-weight: 600; font-size: 1.1rem; margin: 0 0 4px; }
+.boundary ul { margin: 4px 0 8px; padding-left: 18px; }
+.boundary li { margin-bottom: 4px; }
+.provenance { color: var(--ink-2); font-size: 0.9rem; margin: 0 0 14px; }
+.policy { border-top: 2px solid var(--ink); margin-top: 20px; padding-top: 4px; }
+details { margin: 12px 0; }
+summary { cursor: pointer; }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 12px 0;
+  border-bottom: 2px solid var(--ink);
+}
+a { color: var(--series-1); }
+nav a { color: var(--ink); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--series-1); outline-offset: 2px; }
+section { padding: 36px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 8px; }
+
+.sim { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr); gap: 28px; }
+@media (max-width: 780px) { .sim { grid-template-columns: minmax(0, 1fr); } }
+.field { margin-bottom: 14px; }
+.field label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.95rem; }
+.field output { font-variant-numeric: tabular-nums; font-weight: 600; }
+.field input[type="range"] { width: 100%; accent-color: var(--series-1); }
+fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+legend { font-size: 0.95rem; padding: 0; margin-bottom: 4px; }
+fieldset label { margin-right: 14px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+button, select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--ink-2);
+  border-radius: 3px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--series-1); }
+.map { margin: 0; min-width: 0; }
+.plot { background: var(--surface); border: 1px solid var(--line); padding: 6px; }
+canvas { width: 100%; height: auto; display: block; }
+figcaption { color: var(--ink-2); font-size: 0.9rem; margin-top: 8px; }
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+  margin-bottom: 8px;
+}
+.risk {
+  font-family: var(--heading);
+  font-size: 2.6rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.verdict { font-weight: 600; }
+.verdict.alert, .no { color: var(--bad); }
+.verdict.quiet, .yes { color: var(--good); }
+.warning { flex-basis: 100%; font-size: 0.9rem; min-height: 1.4em; }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0 24px;
+  margin: 0;
+}
+.facts div { border-top: 2px solid var(--ink); padding: 8px 0 12px; }
+.facts dt { color: var(--ink-2); font-size: 0.9rem; }
+.facts dd {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: 1.7rem;
+  font-variant-numeric: tabular-nums;
+}
+.facts small { display: block; color: var(--ink-2); font: 0.85rem/1.4 var(--body); }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); font-size: 0.92rem; }
+th, td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th { font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.chosen td { font-weight: 600; }
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+.chart {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 12px;
+  margin: 0;
+  min-width: 0;
+}
+.chart svg { width: 100%; height: auto; display: block; }
+.chart h4 { margin: 0 0 6px; font-size: 0.95rem; font-weight: 600; }
+svg text { fill: var(--ink-2); font: 11px var(--body); }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+.legend { display: flex; gap: 18px; margin: 12px 0; font-size: 0.9rem; flex-wrap: wrap; }
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+.picker { display: inline-block; margin: 4px 0; }
+.case { margin-bottom: 32px; }
+.checks { list-style: none; padding: 0; margin: 8px 0; font-size: 0.92rem; }
+footer { padding-top: 24px; padding-bottom: 48px; color: var(--ink-2); font-size: 0.9rem; }
+#tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--surface);
+  padding: 5px 9px;
+  border-radius: 3px;
+  font-size: 0.85rem;
+  max-width: 260px;
+  z-index: 10;
+}

@@ -1,0 +1,26 @@
+# When may a retrained candidate replace the incumbent? Fixed before the first
+# retraining run, except for the two guards marked below. Every check must pass;
+# approval still needs a separate promote command.
+
+holdout_fraction = 0.40           # new labelled data never used for fitting
+validation_fraction = 0.20        # new labelled data used to set the candidate threshold
+block_size = 50
+bootstrap_resamples = 500
+max_invalid_share = 0.01          # refuse to train on a batch worse than this
+
+[criteria]
+min_holdout_failures = 30
+min_average_precision_gain = 0.02     # candidate minus incumbent, new holdout
+gain_interval_must_exclude_zero = true
+max_cost_increase = 0.0               # expected cost per 1,000, new holdout
+max_recall_loss = 0.02                # new holdout
+max_reference_average_precision_loss = 0.05   # original validation rows
+
+# Added on 2026-12-11, AFTER the first retraining demo had been run and seen. That
+# demo approved a candidate whose recall on the original rows fell from 0.83 to 0.72
+# and whose expected cost rose from 76.5 to 98.0 per 1,000, because the guard above
+# looked at PR AUC only. The values below were therefore not chosen blind. They follow
+# a rule instead of the observed numbers: the recall tolerance reuses the 0.05 of the
+# guard above, and 10 is the cost of one extra missed failure per 1,000 rows.
+max_reference_recall_loss = 0.05              # original validation rows
+max_reference_cost_increase = 10.0            # expected cost per 1,000, original validation rows

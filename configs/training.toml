@@ -1,0 +1,31 @@
+# Evaluation protocol, fixed before the first model was fitted. See docs/evaluation.md.
+
+seed = 20261210
+block_size = 100          # contiguous rows kept together (no verified time meaning)
+folds = 5                 # 1 fold locked test, 1 validation, 3 training
+bootstrap_resamples = 1000
+selection_metric = "average_precision"   # on validation only
+
+# Illustrative relative costs, not measured from any factory.
+[costs]
+false_negative = 10.0     # missed failure
+false_positive = 1.0      # unnecessary inspection
+
+# Hyperparameters are fixed in advance; no search was run.
+[models.dummy]
+
+[models.logistic_regression]
+C = 1.0
+max_iter = 2000
+
+[models.random_forest]
+n_estimators = 200
+min_samples_leaf = 3
+
+[models.hist_gradient_boosting]
+learning_rate = 0.05
+max_iter = 200
+max_leaf_nodes = 15
+min_samples_leaf = 20
+l2_regularization = 1.0
+early_stopping = false

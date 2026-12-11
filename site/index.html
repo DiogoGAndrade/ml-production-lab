@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ML Production Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <h1>ML Production Lab</h1>
+    <p class="subtitle">From model development to production monitoring</p>
+    <div class="boundary" role="note" aria-label="What this page is">
+      <p class="boundary-title">A recorded replay, not a live service</p>
+      <ul>
+        <li><strong>Computed in your browser:</strong> the prediction simulator, using an exported
+          copy of the model's decision trees. The section on the model compares it with the
+          Python model on fixed inputs.</li>
+        <li><strong>Recorded from local runs:</strong> everything else here: scenarios, drift,
+          performance, candidate decisions, promotion history and latency.</li>
+        <li><strong>Runs only on a local machine:</strong> the FastAPI service, the model
+          registry and the monitoring database. No server stands behind this page and it
+          contacts none.</li>
+      </ul>
+      <p>
+        The data is synthetic and every change in operating conditions is simulated. Source
+        code and the local backend:
+        <a href="https://github.com/DiogoGAndrade/ml-production-lab">github.com/DiogoGAndrade/ml-production-lab</a>.
+      </p>
+    </div>
+    <noscript><p class="boundary">This page needs JavaScript to draw the recorded results.</p></noscript>
+    <nav aria-label="Sections">
+      <a href="#simulator">Simulator</a>
+      <a href="#model">Model</a>
+      <a href="#quality">Data quality</a>
+      <a href="#drift">Drift</a>
+      <a href="#performance">Performance</a>
+      <a href="#retraining">Candidates</a>
+      <a href="#history">History</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="simulator">
+      <h2>Where does the model raise an alert?</h2>
+      <p class="provenance">Computed in your browser.</p>
+      <p>
+        Set the operating conditions. The map shows the failure risk over torque and rotational
+        speed for the other values you chose, computed in your browser from a copy of the model.
+      </p>
+      <div class="sim">
+        <form id="controls" aria-label="Operating conditions"></form>
+        <figure class="map">
+          <div class="readout" aria-live="polite" id="readout"></div>
+          <div class="plot">
+            <canvas id="surface" width="720" height="480" role="img"
+                    aria-label="Failure risk over torque and rotational speed"></canvas>
+          </div>
+          <figcaption id="map-caption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="model">
+      <h2>The model being served</h2>
+      <p class="provenance">Recorded from the training run. The comparison with Python at the
+        end is computed in your browser.</p>
+      <div id="model-facts"></div>
+    </section>
+
+    <section id="quality">
+      <h2>Data-quality alerts</h2>
+      <p class="provenance">Recorded from simulated batches.</p>
+      <div id="quality-body"></div>
+    </section>
+
+    <section id="drift">
+      <h2>Drift against the training reference</h2>
+      <p class="provenance">Recorded from simulated batches.</p>
+      <p>
+        Drift means the inputs or scores moved. It does not, by itself, mean the model got worse.
+      </p>
+      <label class="picker">Scenario <select id="drift-scenario"></select></label>
+      <div id="drift-body"></div>
+    </section>
+
+    <section id="performance">
+      <h2>Performance, once outcomes are known</h2>
+      <p class="provenance">Recorded from simulated batches.</p>
+      <div id="performance-body"></div>
+    </section>
+
+    <section id="retraining">
+      <h2>Candidate against incumbent</h2>
+      <p class="provenance">Recorded from simulated retraining requests.</p>
+      <div id="retraining-body"></div>
+    </section>
+
+    <section id="history">
+      <h2>Promotion and rollback history</h2>
+      <p class="provenance">Recorded from the local model registry.</p>
+      <div id="history-body"></div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+  <div id="tooltip" role="tooltip" hidden></div>
+
+  <script src="data/dashboard.js"></script>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

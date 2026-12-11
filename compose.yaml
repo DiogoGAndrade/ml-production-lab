@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    image: ml-production-lab:local
+    ports:
+      - "127.0.0.1:8000:8000"   # reachable from this machine only
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - mlpl-artifacts:/app/artifacts
+      - mlpl-data:/app/data
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  mlpl-artifacts:
+  mlpl-data:

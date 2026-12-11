@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Data and generated artifacts (regenerate with the CLI)
+data/*
+!data/.gitkeep
+artifacts/*
+!artifacts/.gitkeep
+logs/
+*.db
+*.db-journal
+*.joblib
+
+# Local settings and secrets
+.env
+.env.*
+.claude/
+.vscode/
+.idea/

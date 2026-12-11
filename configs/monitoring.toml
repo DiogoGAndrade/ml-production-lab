@@ -1,0 +1,25 @@
+# Alert criteria. Frozen (committed) before any scenario was evaluated; see
+# docs/monitoring.md for how the values were chosen.
+
+min_sample = 1000                 # no drift verdict below this window size
+
+[numeric]
+bins = 10                         # reference quantile bins for the PSI
+psi_alert = 0.10
+ks_alert = 0.08                   # two-sample Kolmogorov-Smirnov distance
+
+[categorical]
+psi_alert = 0.05
+
+[prediction]
+psi_alert = 0.10
+alert_rate_change = 0.02          # absolute change in the share of alerts
+
+[performance]
+min_positives = 30
+min_labelled_fraction = 0.95
+recall_drop = 0.10                # below the validation baseline
+precision_drop = 0.15
+
+[quality]
+max_invalid_share = 0.01          # share of rows with a missing, impossible or unknown value

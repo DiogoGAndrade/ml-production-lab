@@ -1,0 +1,75 @@
+{
+  "model_id": "model-b70f6a34ce",
+  "machine": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "logical_cpus": 16,
+    "python": "3.11.9"
+  },
+  "seed": 20261210,
+  "scenarios": {
+    "single, 1 client": {
+      "concurrency": 1,
+      "requests": 500,
+      "rows_per_request": 1,
+      "errors": 0,
+      "latency_ms": {
+        "mean": 17.49,
+        "p50": 15.77,
+        "p95": 26.55,
+        "p99": 34.37,
+        "max": 100.09
+      },
+      "over_1s": 0,
+      "requests_per_second": 57.0,
+      "rows_per_second": 57.0
+    },
+    "single, 4 clients": {
+      "concurrency": 4,
+      "requests": 1000,
+      "rows_per_request": 1,
+      "errors": 0,
+      "latency_ms": {
+        "mean": 73.74,
+        "p50": 64.82,
+        "p95": 133.49,
+        "p99": 223.11,
+        "max": 401.89
+      },
+      "over_1s": 0,
+      "requests_per_second": 54.2,
+      "rows_per_second": 54.2
+    },
+    "single, 16 clients": {
+      "concurrency": 16,
+      "requests": 1000,
+      "rows_per_request": 1,
+      "errors": 0,
+      "latency_ms": {
+        "mean": 267.36,
+        "p50": 266.03,
+        "p95": 321.49,
+        "p99": 362.66,
+        "max": 426.15
+      },
+      "over_1s": 0,
+      "requests_per_second": 59.7,
+      "rows_per_second": 59.7
+    },
+    "batch of 100, 1 client": {
+      "concurrency": 1,
+      "requests": 100,
+      "rows_per_request": 100,
+      "errors": 0,
+      "latency_ms": {
+        "mean": 19.01,
+        "p50": 17.67,
+        "p95": 26.64,
+        "p99": 33.87,
+        "max": 38.31
+      },
+      "over_1s": 0,
+      "requests_per_second": 52.4,
+      "rows_per_second": 5244.3
+    }
+  }
+}

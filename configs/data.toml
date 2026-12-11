@@ -1,0 +1,14 @@
+# UCI AI4I 2020 Predictive Maintenance Dataset (synthetic industrial data).
+url = "https://archive.ics.uci.edu/static/public/601/ai4i+2020+predictive+maintenance+dataset.zip"
+# Fingerprint of the archive downloaded on 2026-12-10. Ingestion fails if upstream changes.
+sha256 = "f601f14294bcf190f9d720676b7f0aea46a26cde9ab8ebc7b4f8174d9d26b252"
+
+[provenance]
+title = "AI4I 2020 Predictive Maintenance Dataset"
+repository = "UCI Machine Learning Repository"
+landing_page = "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset"
+doi = "10.24432/C5HS5C"
+license = "CC BY 4.0"
+license_url = "https://creativecommons.org/licenses/by/4.0/legalcode"
+introductory_paper = "S. Matzka (2020), Explainable Artificial Intelligence for Predictive Maintenance Applications, AI4I 2020"
+synthetic = true

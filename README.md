@@ -6,7 +6,7 @@ A small machine-learning system that runs end to end on one laptop: verified dat
 a trained and registered model, an HTTP API, monitoring, controlled retraining and
 a static dashboard. By Diogo Andrade.
 
-**[Live demo](https://ml-production-lab.pages.dev)**: a static, recorded replay of
+**[Live demo](https://ml-production-lab.dcsgandrade.workers.dev)**: a static, recorded replay of
 local runs. It is not a hosted service: no server, model registry or database stands
 behind it. Only the prediction simulator computes anything, in your browser.
 The FastAPI service runs on your own machine ([Run it](#run-it)).

@@ -1,4 +1,4 @@
-# Applied by Cloudflare Pages to every response. Tested by tests/test_site.py.
+# Applied by Cloudflare static hosting (Pages or Workers Static Assets) to every response. Tested by tests/test_site.py.
 /*
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff

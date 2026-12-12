@@ -9,7 +9,7 @@ Everything runs on synthetic data (UCI AI4I 2020). Drift is simulated. None of i
 evidence about real machines.
 
 - Code: the public repository's [README](../README.md)
-- Live demo: https://ml-production-lab.pages.dev (a static replay; no backend)
+- Live demo: https://ml-production-lab.dcsgandrade.workers.dev (a static replay; no backend)
 
 ## Architecture
 

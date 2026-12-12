@@ -30,7 +30,8 @@ FORBIDDEN = {
     "personal or windows paths": re.compile(
         r"[A-Za-z]:[\\/](?:Users|Documents and Settings)\b|/Users/[a-z]|/home/[a-z]", re.I
     ),
-    "a windows account name": re.compile("dc" + "sga", re.I),
+    # One exception: the account-level hostname of the published demo, chosen by the owner.
+    "a windows account name": re.compile("dc" + "sga" + r"(?!ndrade\.workers\.dev\b)", re.I),
     "an email address": re.compile(
         r"[\w.+-]+@(?!users\.noreply\.github\.com|anthropic\.com)[\w-]+\.\w+"
     ),
@@ -57,3 +58,12 @@ def test_no_tracked_text_file_contains(label):
         text = path.read_text(encoding="utf-8", errors="replace")
         match = pattern.search(text)
         assert match is None, (path.relative_to(ROOT), label, match and match.group(0)[:20])
+
+
+def test_account_name_exception_is_only_the_published_demo_hostname():
+    pattern = FORBIDDEN["a windows account name"]
+    name = "dc" + "sga"
+    assert pattern.search(name)
+    assert pattern.search("a-folder-of-" + name)
+    assert pattern.search(f"https://{name}ndrade.example.com")
+    assert not pattern.search(f"https://ml-production-lab.{name}ndrade.workers.dev")

@@ -56,6 +56,32 @@ Each fix has a test that failed before the change.
   has not recurred.
 - No authentication. Keep the server on localhost.
 
+## Hosting of the dashboard
+
+The static `site/` directory is served from Cloudflare Workers Static Assets at
+<https://ml-production-lab.dcsgandrade.workers.dev>. It was deployed by hand, so no
+deployment configuration is kept in this repository. Only static files are served;
+the FastAPI service is not exposed anywhere.
+
+Checked on 2026-12-12 against the live site:
+
+- `app.js`, `model.js`, `style.css` and `data/dashboard.js` are byte-identical (SHA-256)
+  to the committed files, and `/` matches `site/index.html`. `/index.html`
+  redirects to `/`. `_headers` is applied but not itself served (404).
+- Every response, including a 404, carries the headers in `site/_headers`: the strict
+  CSP, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, a
+  restrictive `Permissions-Policy`, COOP, CORP and HSTS (one year, without
+  `includeSubDomains`).
+- In a browser: no console messages, four same-origin requests, no cookies or local
+  storage, `eval` blocked, no horizontal overflow at 375 px in dark mode, the
+  simulator responds to its controls and the browser-versus-Python table reports
+  agreement (largest difference 5.4e-20).
+- Cloudflare adds its own `Report-To` and `NEL` headers (network-error reporting to
+  Cloudflare, with a sample rate of 0). They are not part of this project.
+- Plain `http://` is served without a redirect on `workers.dev`. HSTS applies after
+  the first HTTPS visit.
+- Not checked: other browsers, other networks, and the Cloudflare account settings.
+
 ## Docker and CI
 
 The recorded GitHub Actions run for the milestone pull request passed both jobs:

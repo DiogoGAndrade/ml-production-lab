@@ -1,12 +1,21 @@
 # ML Production Lab
 
-From model development to production monitoring.
+[![CI](https://github.com/DiogoGAndrade/ml-production-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DiogoGAndrade/ml-production-lab/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-5c5a54)](LICENSE)
+![Python 3.11](https://img.shields.io/badge/python-3.11-5c5a54)
 
-A small machine-learning system that runs end to end on one laptop: verified data,
-a trained and registered model, an HTTP API, monitoring, controlled retraining and
-a static dashboard. By Diogo Andrade.
+From model development to production monitoring, end to end on one laptop.
 
-**[Live demo](https://ml-production-lab.dcsgandrade.workers.dev)**: a static, recorded replay of
+**[Recorded demo](https://ml-production-lab.dcsgandrade.workers.dev)** · [Case study](https://diogo-andrade-portfolio.dcsgandrade.workers.dev/projects/ml-production-lab/) · [Architecture](docs/architecture.md)
+
+| | |
+|---|---|
+| **Problem** | A model that scores well once still has to be served, watched and replaced safely. |
+| **Solution** | Verified data, a model registry, an HTTP API, four kinds of monitoring, and retraining that a person must approve. |
+| **Result** | PR AUC of 0.823 on 2,000 held-out rows, against 0.030 for the prevalence baseline. CI builds the container and calls the API. |
+| **Data** | **Synthetic** (UCI AI4I 2020). All drift is simulated. |
+
+The demo is a static, recorded replay of
 local runs. It is not a hosted service: no server, model registry or database stands
 behind it. Only the prediction simulator computes anything, in your browser.
 The FastAPI service runs on your own machine ([Run it](#run-it)).
